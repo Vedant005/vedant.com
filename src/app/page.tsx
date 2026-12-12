@@ -24,7 +24,7 @@ export default function Home() {
             </h1>
             <p className="text-white mt-1 flex justify-center md:justify-start text-center">
               <Link
-                href="mailto:vedantkanekar123@gmail.com"
+                href="mailto:vedantkanekar909@gmail.com"
                 className="hover:text-green-300 flex items-center justify-center  gap-2 mb-2 text-md"
               >
                 <CiMail className="size-5" /> vedantkanekar909@gmail.com

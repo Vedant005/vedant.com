@@ -48,7 +48,7 @@ const blogs: Blog[] = [
       "This article will explain to you what internally happens when you call the node.js require module.",
     image:
       "https://cdn.hashnode.com/res/hashnode/image/upload/v1735324727955/90b81d01-02dc-4497-bc8b-86317552e23e.png?w=1600&h=840&fit=crop&crop=entropy&auto=compress,format&format=webp",
-    uploaded: "Dec 27,2025",
+    uploaded: "Dec 27, 2024",
     duration: "8 min read",
     link: "https://vedants.hashnode.dev/internal-working-of-requiring-modules-in-nodejs",
   },
@@ -56,40 +56,55 @@ const blogs: Blog[] = [
 
 function Blogs() {
   return (
-    <section className=" py-10  text-white">
-      <h1 className="text-3xl font-bold mb-6 text-white">Blogs</h1>
-      <div className="max-w-4xl grid md:grid-cols-2 gap-4">
+    <section id="blogs" className="py-10 scroll-mt-16">
+      <div className="flex items-baseline justify-between mb-6">
+        <h2 className="text-2xl font-bold tracking-tight text-zinc-100">
+          Blogs
+        </h2>
+        <span className="text-xs font-mono text-zinc-500">writing</span>
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-4">
         {blogs.map((blog, idx) => (
-          <div
+          <Link
             key={idx}
-            className="bg-black border dark:border-zinc-500 border-zinc-200  rounded-xl mb-2 hover:shadow-xl transition"
+            href={blog.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group rounded-xl border border-zinc-800 bg-zinc-900/30 hover:border-zinc-700 hover:bg-zinc-900/50 transition-colors overflow-hidden flex flex-col"
           >
-            <Link href={blog.link} className="block">
+            <div className="overflow-hidden border-b border-zinc-800/80">
               <Image
-                width={400}
-                height={168}
+                width={480}
+                height={200}
                 src={blog.image}
                 alt={blog.title}
-                className="w-full h-50 object-cover  rounded-t-xl"
+                className="w-full h-44 object-cover group-hover:scale-[1.02] transition-transform duration-300"
               />
-              <div className="p-4 flex flex-col">
-                <div>
-                  <h3 className="text-lg font-semibold">{blog.title}</h3>
-                  <p className="text-sm text-gray-400 flex gap-2 items-center">
-                    <FaBookOpen />
-                    {blog.duration}
-                  </p>
-                  <p className="text-sm text-gray-400 flex gap-2 items-center">
-                    <LuCalendar1 />
-                    {blog.uploaded}
-                  </p>
-                  <p className="mt-2 text-gray-300 text-sm">
-                    {blog.description}
-                  </p>
-                </div>
+            </div>
+
+            <div className="p-4 flex flex-col flex-grow">
+              <div className="flex items-center gap-3 text-xs font-mono text-zinc-500 mb-2">
+                <span className="inline-flex items-center gap-1">
+                  <LuCalendar1 className="w-3.5 h-3.5" />
+                  {blog.uploaded}
+                </span>
+                <span>·</span>
+                <span className="inline-flex items-center gap-1">
+                  <FaBookOpen className="w-3 h-3" />
+                  {blog.duration}
+                </span>
               </div>
-            </Link>
-          </div>
+
+              <h3 className="text-base font-semibold text-zinc-100 group-hover:text-emerald-400 transition-colors">
+                {blog.title}
+              </h3>
+
+              <p className="mt-1.5 text-sm text-zinc-400 leading-relaxed line-clamp-2">
+                {blog.description}
+              </p>
+            </div>
+          </Link>
         ))}
       </div>
     </section>

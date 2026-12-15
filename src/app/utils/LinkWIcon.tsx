@@ -12,7 +12,9 @@ function LinkWithIcon({
   return (
     <Link
       href={link}
-      className="flex items-center gap-1 px-2 py-1 bg-[#1a1a1a] rounded hover:bg-[#262626] transition hover:text-emerald-400"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-center gap-1.5 px-2.5 py-1.5 bg-zinc-900/60 border border-zinc-800 rounded-lg text-xs font-medium text-zinc-300 hover:border-zinc-700 hover:text-emerald-400 transition-colors"
     >
       <span className="text-sm">{icon}</span>
       <span>{label}</span>

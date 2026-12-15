@@ -9,13 +9,16 @@ export default function YearButton({
   currentYear: number | undefined;
   onClick?: MouseEventHandler<HTMLButtonElement>;
 }) {
+  const isActive = year === currentYear;
+
   return (
     <button
+      type="button"
       onClick={onClick}
-      className={`rounded-lg text-center px-2 py-2 border border-green-300 dark:hover:border-zinc-700 hover:border-zinc-200 duration-100 text-sm font-medium ${
-        year === currentYear
-          ? "dark:bg-emerald-800 border dark:border-zinc-500 border-zinc-200 dark:hover:border-transparent dark:text-amber-50 text-white hover:border-transparent"
-          : "dark:bg-black bg-zinc-50 dark:text-white text-zinc-800"
+      className={`rounded-lg text-center px-3 py-1.5 border text-xs font-mono transition-colors cursor-pointer ${
+        isActive
+          ? "bg-emerald-500/15 border-emerald-500/50 text-emerald-300"
+          : "bg-zinc-900/40 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
       }`}
       title={`View Graph for the year ${year}`}
     >

@@ -12,44 +12,6 @@ import {
 } from "lucide-react";
 import { SiHuggingface, SiLangchain } from "react-icons/si";
 
-const skills = [
-  "TypeScript",
-  "JavaScript",
-  "Python",
-  "Java",
-  "HTML/CSS",
-  "React",
-  "Vite",
-  "Next.js",
-  "Tailwind CSS",
-  "Redux",
-  "Zustand",
-  "Node.js",
-  "Express",
-  "FastAPI",
-  "Flask",
-  "LangChain",
-  "LangGraph",
-  "RAG",
-  "Multi-Agent Systems",
-  "LLM Orchestration",
-  "Hugging Face",
-  "MySQL",
-  "MongoDB",
-  "PostgreSQL",
-  "Redis",
-  "Pinecone",
-  "Prisma",
-  "SQLAlchemy",
-  "Docker",
-  "Docker Compose",
-  "Git",
-  "GitHub Actions",
-  "ARQ",
-  "Alembic",
-  "Pytest",
-];
-
 const skillIcons: Record<string, string | React.ReactNode> = {
   TypeScript:
     "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
@@ -113,29 +75,87 @@ const skillIcons: Record<string, string | React.ReactNode> = {
     "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
 };
 
+const skillGroups: { category: string; items: string[] }[] = [
+  {
+    category: "Languages",
+    items: ["TypeScript", "JavaScript", "Python", "Java", "HTML/CSS"],
+  },
+  {
+    category: "Backend & AI",
+    items: [
+      "FastAPI",
+      "Node.js",
+      "Express",
+      "Flask",
+      "LangChain",
+      "LangGraph",
+      "RAG",
+      "Multi-Agent Systems",
+      "LLM Orchestration",
+      "Hugging Face",
+      "ARQ",
+    ],
+  },
+  {
+    category: "Frontend",
+    items: ["React", "Next.js", "Vite", "Tailwind CSS", "Zustand", "Redux"],
+  },
+  {
+    category: "Databases & Infra",
+    items: [
+      "PostgreSQL",
+      "Redis",
+      "MongoDB",
+      "MySQL",
+      "Pinecone",
+      "Prisma",
+      "SQLAlchemy",
+      "Alembic",
+      "Docker",
+      "Docker Compose",
+      "Git",
+      "GitHub Actions",
+      "Pytest",
+    ],
+  },
+];
+
 function Skills() {
   return (
-    <section className="text-white py-16   ">
-      <h2 className="text-3xl font-bold mb-6 text-white">Skills</h2>
-      <div className="max-w-6xl mx-auto border dark:border-zinc-500 rounded-xl p-5">
-        <div className="flex flex-wrap gap-3 cursor-pointer">
-          {skills.map((skill) => {
-            const icon = skillIcons[skill];
-            return (
-              <div
-                key={skill}
-                className="flex items-center gap-2 px-3 py-1 rounded-md text-sm font-medium text-white bg-[#28282B] shadow-md border border-zinc-700 hover:scale-105 transition-transform"
-              >
-                {typeof icon === "string" ? (
-                  <Image src={icon} alt={skill} width={18} height={18} />
-                ) : (
-                  icon
-                )}
-                <span>{skill}</span>
-              </div>
-            );
-          })}
-        </div>
+    <section id="skills" className="py-10 scroll-mt-16">
+      <div className="flex items-baseline justify-between mb-6">
+        <h2 className="text-2xl font-bold tracking-tight text-zinc-100">
+          Skills
+        </h2>
+        <span className="text-xs font-mono text-zinc-500">tech stack</span>
+      </div>
+
+      <div className="border border-zinc-800 bg-zinc-900/20 rounded-xl p-5 space-y-5">
+        {skillGroups.map((group) => (
+          <div key={group.category} className="space-y-2.5">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-zinc-500">
+              {group.category}
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {group.items.map((skill) => {
+                const icon = skillIcons[skill];
+                return (
+                  <div
+                    key={skill}
+                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-200 bg-zinc-900/80 border border-zinc-800 hover:border-zinc-700 transition-colors"
+                  >
+                    {typeof icon === "string" ? (
+                      <Image src={icon} alt={skill} width={16} height={16} />
+                    ) : (
+                      icon
+                    )}
+                    <span>{skill}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

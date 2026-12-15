@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import OnekoCat from "./components/OnekoCat";
+import Navbar from "./components/Navbar";
+import CommandMenu from "./components/CommandMenu";
 import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
@@ -76,11 +78,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans bg-[#0a0a0a] text-zinc-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-300`}
       >
+        <Navbar />
         {children}
+        <CommandMenu />
         <OnekoCat />
         <Analytics />
       </body>

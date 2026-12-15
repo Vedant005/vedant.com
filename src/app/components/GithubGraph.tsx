@@ -6,7 +6,7 @@ import { getGitHubYears } from "../utils/getYears";
 
 function GithubGraph() {
   const [calendarYear, setCalendarYear] = useState<number | undefined>(
-    undefined
+    undefined,
   );
   const github: { light: string[]; dark: string[] } = {
     light: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
@@ -18,16 +18,19 @@ function GithubGraph() {
   const years = getGitHubYears(joinYear);
 
   return (
-    <div className="max-w-4xl flex xl:flex-row flex-col gap-4  ">
-      <div className=" border dark:border-zinc-500 border-zinc-200 p-5 max-w-fit max-h-fit rounded-lg  ">
+    <div className="flex xl:flex-row flex-col gap-4">
+      <div className="github-graph-scroll border border-zinc-800 bg-zinc-900/30 p-6 rounded-xl overflow-x-auto flex-1">
         <GitHubCalendar
           username={username}
           theme={github}
-          blockSize={11}
+          colorScheme="dark"
+          blockSize={13}
+          blockMargin={4}
+          fontSize={13}
           year={calendarYear}
         />
       </div>
-      <div className="flex justify-center xl:flex-col flex-row flex-wrap gap-2">
+      <div className="flex justify-start xl:flex-col flex-row flex-wrap gap-2">
         {years.slice(0, 5).map((year) => (
           <YearButton
             key={year}

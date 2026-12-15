@@ -1,8 +1,6 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { ChevronDown, ChevronUp, ExternalLink, GitMerge } from "lucide-react";
+import { ExternalLink, GitMerge } from "lucide-react";
 
 export type PullRequestItem = {
   title: string;
@@ -12,8 +10,6 @@ export type PullRequestItem = {
   merged: boolean;
   closed_at: string;
 };
-
-const INITIAL_VISIBLE = 6;
 
 function formatMonthYear(iso: string) {
   if (!iso) return "";
@@ -28,13 +24,6 @@ export default function OpenSourceList({
 }: {
   pullRequests: PullRequestItem[];
 }) {
-  const [expanded, setExpanded] = useState(false);
-
-  const visible = expanded
-    ? pullRequests
-    : pullRequests.slice(0, INITIAL_VISIBLE);
-  const hasMore = pullRequests.length > INITIAL_VISIBLE;
-
   return (
     <section id="opensource" className="py-10 scroll-mt-16">
       <div className="flex items-baseline justify-between mb-6">
@@ -46,8 +35,8 @@ export default function OpenSourceList({
         </span>
       </div>
 
-      <div className="divide-y divide-zinc-800/80 rounded-xl border border-zinc-800 bg-zinc-900/20">
-        {visible.map((pr) => (
+      <div className="opensource-scroll max-h-[420px] overflow-y-auto divide-y divide-zinc-800/80 rounded-xl border border-zinc-800 bg-zinc-900/20">
+        {pullRequests.map((pr) => (
           <Link
             key={pr.html_url}
             href={pr.html_url}
@@ -86,28 +75,6 @@ export default function OpenSourceList({
           </Link>
         ))}
       </div>
-
-      {hasMore && (
-        <div className="mt-4">
-          <button
-            type="button"
-            onClick={() => setExpanded((prev) => !prev)}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/40 hover:border-zinc-700 hover:bg-zinc-900 text-xs font-mono text-zinc-300 transition-colors cursor-pointer"
-          >
-            {expanded ? (
-              <>
-                <ChevronUp className="w-3.5 h-3.5" />
-                Show less
-              </>
-            ) : (
-              <>
-                <ChevronDown className="w-3.5 h-3.5" />
-                Show all {pullRequests.length} pull requests
-              </>
-            )}
-          </button>
-        </div>
-      )}
     </section>
   );
 }

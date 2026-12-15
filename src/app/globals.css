@@ -85,3 +85,26 @@ body {
 .github-graph-scroll .react-activity-calendar__scroll-container::-webkit-scrollbar-thumb:hover {
   background: #39d353;
 }
+
+.opensource-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #3f3f46 #18181b;
+}
+
+.opensource-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.opensource-scroll::-webkit-scrollbar-track {
+  background: #18181b;
+  border-radius: 9999px;
+}
+
+.opensource-scroll::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 9999px;
+}
+
+.opensource-scroll::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
+}
